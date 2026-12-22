@@ -9,14 +9,6 @@ skills:
     license: MIT
     output_sha256: fdce1b51e21370360659931bb5c9f7277ebaa531683939887af2f9646545f875
     generated_at: 2026-07-19T09:02:31.765Z
-  code-simplifier:
-    source_repository: https://github.com/anthropics/claude-plugins-official.git
-    source_path: plugins/code-simplifier/agents/code-simplifier.md
-    source_ref: e09c3b1e5f6e8edbe2cdaf55b5dc38cf87824389
-    source_tree_sha256: 0f9f7dbf92111ac545793d7e205aed77b61ec4bcbcab0ff49c0ffa4a761d01c2
-    license: Apache-2.0
-    output_sha256: 0f9f7dbf92111ac545793d7e205aed77b61ec4bcbcab0ff49c0ffa4a761d01c2
-    generated_at: 2026-07-19T09:58:38.275Z
   deslop:
     source_repository: https://github.com/cursor/plugins.git
     source_path: cursor-team-kit/skills/deslop
@@ -44,14 +36,6 @@ skills:
     previous_output_sha256: 7bbecdd61fddb110210f52f28aa62ed1264ffc8593502e8e01c3694e129283d1
     output_sha256: 7ea06c11326d4e741cb1a9dda2f6eee7c9d64aa2c36117025c2191bb96cd7b9c
     generated_at: 2026-07-19T10:09:56.413Z
-  fix-ci:
-    source_repository: https://github.com/cursor/plugins.git
-    source_path: cursor-team-kit/skills/fix-ci
-    source_ref: 3fe2823ce17c1656c222d4b7c59d3f82fbf20143
-    source_tree_sha256: f6ed4de31f5f5fd7ab798a01c64cd2eee021a6b5d0c3f01ee9a1dc147b36eaae
-    license: MIT
-    output_sha256: f6ed4de31f5f5fd7ab798a01c64cd2eee021a6b5d0c3f01ee9a1dc147b36eaae
-    generated_at: 2026-07-19T08:37:33.557Z
   get-pr-comments:
     source_repository: https://github.com/cursor/plugins.git
     source_path: cursor-team-kit/skills/get-pr-comments
