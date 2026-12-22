@@ -8,10 +8,8 @@ source:
 transforms:
   - type: llm
     prompt: |
-      Make this skill compatible with the Codex Agent Skills validator.
-
-      - Remove the unsupported `disable-model-invocation` YAML frontmatter key.
-      - Preserve all supported frontmatter fields exactly.
-      - Do not change the skill body, wording, whitespace, or any other file.
+      - Remove `disable-model-invocation` from the YAML frontmatter so each
+        agent uses its default rules for invoking the skill.
+      - Preserve all other frontmatter, wording, whitespace, and files exactly.
     mode: semantic-rebase
     allowed_paths: [ SKILL.md ]

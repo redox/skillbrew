@@ -50,7 +50,7 @@ skills:
     source_ref: 9603c1cc8118d08bc1b3bf34cf714f62178dea3b
     source_tree_sha256: 0322b99abe131e6ddf1649c8b6656b92d71eefdb23d0640e47bd6bbeae9aedfa
     license: MIT
-    prompt_sha256: a576f9a64162b969184d398d71f76d95543a8ea8970f3cbce815fa363b67c433
+    prompt_sha256: 04b2d56069b4d299276aedb66ea24582cae35470ebe6c6b1ce2a6a06c6e88175
     transformer: cursor-sdk-1.0.23/composer-2.5
     previous_output_sha256: ebd2ab1ce8b0da84e35691e7b7098567f8d2b538c3ef586b5090b4de69369e17
     output_sha256: ebd2ab1ce8b0da84e35691e7b7098567f8d2b538c3ef586b5090b4de69369e17
@@ -133,7 +133,7 @@ skills:
     source_ref: 48669ee2546d78385e7ef9373fa389050f03b910
     source_tree_sha256: 7e22545796970664e4556c46e0cd2aa862887f9949c425c9f8d16148bcc06bb2
     license: MIT
-    prompt_sha256: 5e96d27c1e8c0cbb1f6b395d3f1cffe58394fd7cf8e459a62f2551b6c2efab24
+    prompt_sha256: 0932c18c119749b1558954b654507163772bb77612dd8f82137bd9fe41268887
     transformer: cursor-sdk-1.0.23/composer-2.5
     previous_output_sha256: 7e22545796970664e4556c46e0cd2aa862887f9949c425c9f8d16148bcc06bb2
     output_sha256: 7c0707d4f87eca002cab3758568c46c61e644846d2702335eb6ae00bb70662e1
@@ -152,7 +152,7 @@ skills:
     source_ref: 3fe2823ce17c1656c222d4b7c59d3f82fbf20143
     source_tree_sha256: 73de8f84de7f219c8fa3b531d69127fcc592803aa6af6e9fb8db12a230b374b4
     license: MIT
-    prompt_sha256: a576f9a64162b969184d398d71f76d95543a8ea8970f3cbce815fa363b67c433
+    prompt_sha256: 04b2d56069b4d299276aedb66ea24582cae35470ebe6c6b1ce2a6a06c6e88175
     transformer: cursor-sdk-1.0.23/composer-2.5
     previous_output_sha256: 630d0cd29cd0e212127e40e4b3064f02fe631efddaa12f060d9d0e541dc9ba22
     output_sha256: 630d0cd29cd0e212127e40e4b3064f02fe631efddaa12f060d9d0e541dc9ba22

@@ -9,9 +9,8 @@ transforms:
   - type: llm
     mode: semantic-rebase
     prompt: |
-      Make this skill compatible with Codex and self-contained in Skillbrew.
-
-      - Remove the unsupported `disable-model-invocation` YAML frontmatter key.
+      - Remove `disable-model-invocation` from the YAML frontmatter so each
+        agent uses its default rules for invoking the skill.
       - Replace the bullet requiring the external `unslop` skill with this bullet:
         - Cut filler, vague claims, and unnecessary hedging. Use concrete terms and keep formatting consistent.
       - Preserve all other frontmatter, wording, whitespace, and files exactly.
