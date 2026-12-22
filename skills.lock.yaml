@@ -127,6 +127,17 @@ skills:
     previous_output_sha256: b213f3f63249c924d0729bfb9f5124a59ddcd6d4a973004cd05a07c32d2f52be
     output_sha256: 6ecf7287809e2e5fbd925dcc4bd53b16d2668dfb488a90b0243caeddc80a1cf8
     generated_at: 2026-07-19T10:13:01.285Z
+  technical-writing:
+    source_repository: https://github.com/cursor/plugins.git
+    source_path: pstack/skills/technical-writing
+    source_ref: 48669ee2546d78385e7ef9373fa389050f03b910
+    source_tree_sha256: 7e22545796970664e4556c46e0cd2aa862887f9949c425c9f8d16148bcc06bb2
+    license: MIT
+    prompt_sha256: 5e96d27c1e8c0cbb1f6b395d3f1cffe58394fd7cf8e459a62f2551b6c2efab24
+    transformer: cursor-sdk-1.0.23/composer-2.5
+    previous_output_sha256: 7e22545796970664e4556c46e0cd2aa862887f9949c425c9f8d16148bcc06bb2
+    output_sha256: 7c0707d4f87eca002cab3758568c46c61e644846d2702335eb6ae00bb70662e1
+    generated_at: 2026-12-22T21:28:40.820Z
   test-driven-development:
     source_repository: https://github.com/obra/superpowers.git
     source_path: skills/test-driven-development
