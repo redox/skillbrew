@@ -147,7 +147,7 @@ source:
     expect(lock.skills["local-name"]?.source_name).toBe("upstream-name");
   });
 
-  test("bare update processes every recipe", async () => {
+  test("list includes authored skills while bare update only processes recipes", async () => {
     const root = await mkdtemp("/tmp/skillbrew-update-all-");
     temporaryDirectories.push(root);
     const upstream = join(root, "upstream");
@@ -162,8 +162,20 @@ source:
       await writeText(join(projectRoot, "recipes", `${name}.yaml`), `name: ${name}\nsource:\n  repository: ${JSON.stringify(upstream)}\n  path: skills/${name}\n  ref: ${ref}\n`);
     }
 
+    const original = join(projectRoot, "skills", "original", "SKILL.md");
+    const content = "---\nname: original\ndescription: Authored here\n---\n";
+    await writeText(original, content);
+    await writeText(join(projectRoot, "skillbrew.config.yaml"), "version: 1\nauthored_skills: [original]\n");
+
     const cli = join(import.meta.dir, "..", "src", "cli.ts");
-    await run(["bun", cli, "update"], { cwd: projectRoot, env: { SKILLBREW_ROOT: projectRoot } });
+    const options = { cwd: projectRoot, env: { SKILLBREW_ROOT: projectRoot } };
+    const list = await run(["bun", cli, "list"], options);
+    expect(list.stdout.trim().split("\n")).toEqual(["one", "original", "two"]);
+    await run(["bun", cli, "update"], options);
+    const targeted = await run(["bun", cli, "update", "original"], { ...options, allowFailure: true });
+    expect(targeted.exitCode).toBe(1);
+    expect(targeted.stderr).toContain("authored here");
+    expect(await readFile(original, "utf8")).toBe(content);
     expect(await pathExists(join(projectRoot, "skills", "one", "SKILL.md"))).toBe(true);
     expect(await pathExists(join(projectRoot, "skills", "two", "SKILL.md"))).toBe(true);
     const lock = parse(await readFile(join(projectRoot, "skills.lock.yaml"), "utf8")) as Lockfile;

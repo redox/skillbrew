@@ -10,7 +10,7 @@ function matches(path: string, patterns: string[]): boolean {
 
 export async function validateOutput(
   directory: string,
-  recipe: Recipe,
+  recipe: Pick<Recipe, "name" | "validation" | "transforms">,
   upstreamDirectory?: string,
 ): Promise<void> {
   const required = recipe.validation?.require ?? ["SKILL.md"];

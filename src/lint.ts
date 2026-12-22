@@ -116,7 +116,8 @@ export async function lintProject(project: Project): Promise<string[]> {
     .sort();
   const lockfile = await loadLockfile(project);
   const lockNames = Object.keys(lockfile.skills).sort();
-  const allNames = new Set([...recipeNames, ...skillNames, ...lockNames]);
+  const authored = new Set(project.config.authored_skills);
+  const allNames = new Set([...recipeNames, ...skillNames, ...lockNames, ...authored]);
   const skillNameSet = new Set(skillNames);
   const recipes = new Map<string, LoadedRecipe>();
 
@@ -129,6 +130,11 @@ export async function lintProject(project: Project): Promise<string[]> {
   }
 
   for (const name of [...allNames].sort()) {
+    if (authored.has(name)) {
+      if (!skillNameSet.has(name)) issues.push(`${name}: authored skill directory is missing`);
+      if (recipeNames.includes(name) || lockNames.includes(name)) issues.push(`${name}: authored skill cannot have a recipe or lock entry`);
+      continue;
+    }
     if (!recipeNames.includes(name)) issues.push(`${name}: generated skill or lock entry has no recipe`);
     if (!skillNames.includes(name)) issues.push(`${name}: recipe or lock entry has no generated skill directory`);
     if (!lockNames.includes(name)) issues.push(`${name}: recipe or generated skill has no lock entry`);
@@ -138,16 +144,16 @@ export async function lintProject(project: Project): Promise<string[]> {
     const loaded = recipes.get(name);
     const entry = lockfile.skills[name];
     const directory = join(project.skillsDir, name);
-    if (!loaded || !entry) continue;
     try {
-      await validateOutput(directory, loaded.recipe);
+      await validateOutput(directory, loaded?.recipe ?? { name });
     } catch (error) {
-      issues.push(`${name}: invalid generated skill: ${error instanceof Error ? error.message : String(error)}`);
+      issues.push(`${name}: invalid skill: ${error instanceof Error ? error.message : String(error)}`);
     }
+    issues.push(...await lintReferences(project, name, skillNameSet));
+    if (!loaded || !entry) continue;
     const actualHash = await hashTree(directory);
     if (actualHash !== entry.output_sha256) issues.push(`${name}: generated output hash differs from lock`);
     for (const issue of lockMatchesRecipe(loaded.recipe, entry)) issues.push(`${name}: ${issue}`);
-    issues.push(...await lintReferences(project, name, skillNameSet));
   }
 
   return [...new Set(issues)].sort();

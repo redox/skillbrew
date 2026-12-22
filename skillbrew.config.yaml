@@ -3,6 +3,8 @@ skills_dir: skills
 recipes_dir: recipes
 state_dir: .skillbrew
 lockfile: skills.lock.yaml
+authored_skills:
+  - reduce-complexity
 
 transformer:
   provider: cursor-sdk

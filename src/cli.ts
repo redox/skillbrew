@@ -15,11 +15,18 @@ Usage:
   skillbrew update [name] [--dry-run]
 
 Commands:
-  list      List available recipes
+  list      List imported and authored skills
   add       Create a recipe from a GitHub URL or local path and import it
-  update    Update one skill, or every skill when name is omitted
+  update    Update one imported skill, or all imports when name is omitted
 `);
   process.exit(exitCode);
+}
+
+async function recipeNames(directory: string): Promise<string[]> {
+  return (await readdir(directory))
+    .filter((file) => file.endsWith(".yaml"))
+    .map((file) => basename(file, ".yaml"))
+    .sort();
 }
 
 async function main(): Promise<void> {
@@ -30,8 +37,8 @@ async function main(): Promise<void> {
   const project = await loadProject(resolve(Bun.env.SKILLBREW_ROOT ?? process.cwd()));
 
   if (command === "list") {
-    const recipes = (await readdir(project.recipesDir)).filter((file) => file.endsWith(".yaml")).sort();
-    for (const recipe of recipes) console.log(basename(recipe, ".yaml"));
+    const recipes = await recipeNames(project.recipesDir);
+    for (const name of [...recipes, ...project.config.authored_skills].sort()) console.log(name);
     return;
   }
   if (command === "add") {
@@ -66,9 +73,7 @@ async function main(): Promise<void> {
     if (names.length > 1) throw new SkillbrewError("update accepts at most one skill name");
     const unknown = args.filter((arg) => arg.startsWith("-") && arg !== "--dry-run");
     if (unknown.length) throw new SkillbrewError(`Unknown option: ${unknown.join(", ")}`);
-    const recipes = names.length > 0
-      ? names
-      : (await readdir(project.recipesDir)).filter((file) => file.endsWith(".yaml")).sort().map((file) => basename(file, ".yaml"));
+    const recipes = names.length > 0 ? names : await recipeNames(project.recipesDir);
     if (names.length === 0) console.log(`Updating ${recipes.length} skills...`);
     for (const name of recipes) await updateSkill(project, name!, { dryRun: args.includes("--dry-run") });
     return;

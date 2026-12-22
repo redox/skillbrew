@@ -186,6 +186,7 @@ export async function addSkill(project: Project, source: string, options: AddOpt
       : posix.join(requested.path === "." ? "" : requested.path, discovered.path);
     const name = options.name ?? metadata.name;
     validateSkillName(name);
+    assert(!project.config.authored_skills.includes(name), `Authored skill already registered: ${name}`);
     const recipePath = resolveInside(project.recipesDir, `${name}.yaml`);
     const lockfile = await loadLockfile(project);
     assert(!(await pathExists(recipePath)), `Recipe already exists: ${name}`);

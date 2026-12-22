@@ -4,6 +4,7 @@ export interface SkillbrewConfig {
   recipes_dir: string;
   state_dir: string;
   lockfile: string;
+  authored_skills: string[];
   transformer?: {
     provider: "cursor-sdk";
     id?: string;

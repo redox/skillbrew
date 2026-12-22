@@ -84,7 +84,19 @@ bun run start add <source>
 bun run start update [name]
 ```
 
-## Updating skills
+## Skills authored here
+
+[Reduce complexity](skills/reduce-complexity/SKILL.md) implements and verifies simplifications until a full pass finds no further justified changes. Choose the scope when invoking it.
+
+```text
+$reduce-complexity codebase
+$reduce-complexity branch against main
+$reduce-complexity pr 123
+```
+
+For skills maintained directly in this repository, edit `skills/<name>/SKILL.md` and register the name under `authored_skills` in `skillbrew.config.yaml`. These skills appear in `list` and pass through frontmatter and reference checks. Only imported skills use recipes, lock entries, and upstream updates.
+
+## Updating imported skills
 
 Update one skill:
 
@@ -92,7 +104,7 @@ Update one skill:
 bun run start update writing-plans
 ```
 
-Update the entire collection:
+Update all imported skills:
 
 ```sh
 bun run start update
@@ -242,7 +254,7 @@ transformer:
 ```text
 .
 ├── recipes/               # Upstream sources and inline semantic patches
-├── skills/                # Generated, installable Agent Skills
+├── skills/                # Imported and locally authored Agent Skills
 ├── .claude-plugin/        # Claude-compatible plugin and marketplace manifests
 ├── .codex-plugin/         # Codex plugin manifest
 ├── .cursor-plugin/        # Cursor plugin manifest

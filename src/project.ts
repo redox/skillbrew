@@ -10,6 +10,7 @@ const defaults: SkillbrewConfig = {
   recipes_dir: "recipes",
   state_dir: ".skillbrew",
   lockfile: "skills.lock.yaml",
+  authored_skills: [],
 };
 
 export interface Project {
@@ -27,6 +28,11 @@ export async function loadProject(root: string): Promise<Project> {
   const raw = (await pathExists(configPath)) ? parse(await readFile(configPath, "utf8")) : {};
   const config = { ...defaults, ...raw } as SkillbrewConfig;
   assert(config.version === 1, "Unsupported skillbrew.config.yaml version");
+  assert(Array.isArray(config.authored_skills), "authored_skills must be a list of skill names");
+  for (const name of config.authored_skills) {
+    assert(typeof name === "string", "authored_skills must contain skill names");
+    validateSkillName(name);
+  }
   if (config.transformer) {
     assert(config.transformer.provider === "cursor-sdk", `Unsupported transformer provider: ${String(config.transformer.provider)}`);
     assert(typeof config.transformer.model === "string" && config.transformer.model.length > 0, "transformer.model must be a non-empty Cursor model ID");

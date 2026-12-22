@@ -60,6 +60,28 @@ describe("skillbrew lint", () => {
     expect(await lintProject(await loadProject(fixture.root))).toEqual([]);
   });
 
+  test("checks authored skills and their references without requiring upstream metadata", async () => {
+    const { root } = await createFixture();
+    await writeText(join(root, "skillbrew.config.yaml"), "version: 1\nauthored_skills: [original]\n");
+    const path = join(root, "skills", "original", "SKILL.md");
+    await writeText(path, "---\nname: original\ndescription: An original skill\n---\n");
+    const project = await loadProject(root);
+    expect(await lintProject(project)).toEqual([]);
+
+    await writeText(path, "---\nname: wrong\ndescription: Broken\n---\n[Guide](missing.md)\n");
+    const issues = await lintProject(project);
+    expect(issues.some((issue) => issue.includes("frontmatter name"))).toBe(true);
+    expect(issues.some((issue) => issue.includes("local reference does not exist: missing.md"))).toBe(true);
+  });
+
+  test("rejects missing authored skills and conflicts with imported skills", async () => {
+    const { root } = await createFixture();
+    await writeText(join(root, "skillbrew.config.yaml"), "version: 1\nauthored_skills: [missing, demo]\n");
+    const issues = await lintProject(await loadProject(root));
+    expect(issues).toContain("missing: authored skill directory is missing");
+    expect(issues).toContain("demo: authored skill cannot have a recipe or lock entry");
+  });
+
   test("reports broken local references and missing skill dependencies", async () => {
     const fixture = await createFixture();
     await Bun.write(join(fixture.skill, "SKILL.md"), `---

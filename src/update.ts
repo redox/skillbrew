@@ -56,6 +56,7 @@ async function showDiff(project: Project, before: string, after: string): Promis
 
 export async function updateSkill(project: Project, name: string, options: UpdateOptions): Promise<void> {
   validateSkillName(name);
+  assert(!project.config.authored_skills.includes(name), `${name} is authored here. Edit it directly in the skills directory.`);
   const { recipe, path: recipePath } = await loadRecipe(project, name);
   const lockfile = await loadLockfile(project);
   const oldLock = lockfile.skills[name];
