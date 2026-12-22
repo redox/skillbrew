@@ -67,6 +67,24 @@ pi install git:github.com/redox/skillbrew
 
 For OpenCode, add the Git-backed package to `opencode.json`; see [the OpenCode instructions](.opencode/INSTALL.md).
 
+## Update installed skills
+
+If you installed Skillbrew with `npx skills add`, check for updates without installing them.
+
+```sh
+npx skills@latest check --global --source redox/skillbrew
+```
+
+Update your installed skills and add any Skillbrew skills you don't already have.
+
+```sh
+npx skills@latest update --global --source redox/skillbrew --discover
+```
+
+The `--source redox/skillbrew` option limits both commands to Skillbrew. Omit `--discover` to update only the skills you already have.
+
+For a project installation, run the commands from the project root and replace `--global` with `--project`.
+
 ## Develop the collection
 
 You only need Bun when adding, updating, or validating the collection itself. Install the development dependencies, then use the Skillbrew CLI through the project scripts:
