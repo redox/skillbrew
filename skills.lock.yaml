@@ -39,10 +39,10 @@ skills:
     source_ref: d884ae04edebef577e82ff7c4e143debd0bbec99
     source_tree_sha256: 8d3cbe09d5906ee2073f4238329e97fab2a9fc8f558e0f79ecba6039ebe94ceb
     license: MIT
-    prompt_sha256: 60b5b95c396a293d5bc37f27eea274ad56d93d5963cfefb1d429f1aa9a4f4f94
+    prompt_sha256: 2301c4a6f5359fb3774c3569ffa76f8dc3415d95d1aa35a8842e45354c35079e
     transformer: cursor-sdk-1.0.23/composer-2.5
     previous_output_sha256: 7bbecdd61fddb110210f52f28aa62ed1264ffc8593502e8e01c3694e129283d1
-    output_sha256: 7bbecdd61fddb110210f52f28aa62ed1264ffc8593502e8e01c3694e129283d1
+    output_sha256: 7ea06c11326d4e741cb1a9dda2f6eee7c9d64aa2c36117025c2191bb96cd7b9c
     generated_at: 2026-07-19T10:09:56.413Z
   fix-ci:
     source_repository: https://github.com/cursor/plugins.git
@@ -127,10 +127,10 @@ skills:
     source_ref: d884ae04edebef577e82ff7c4e143debd0bbec99
     source_tree_sha256: bb9cb740f06af649db2f21bc25dce1368f1e88f6bb696104f637509b3ec9e816
     license: MIT
-    prompt_sha256: 1ea7766b0de13ff587b574fc45afadc112c3dc2e1706f4d354e884f0c149b7c4
+    prompt_sha256: 4e90d1483a3bc67d0869a78e79ed7d52c1cd55a2e091edd52c8a8c175393fb1c
     transformer: cursor-sdk-1.0.23/composer-2.5
     previous_output_sha256: 04bb91391d46d8c9dda8b7e997717df1a4e8f2bdd27f77fc753c900bde8564e7
-    output_sha256: 04bb91391d46d8c9dda8b7e997717df1a4e8f2bdd27f77fc753c900bde8564e7
+    output_sha256: f0ace5d487bdb9620afca1c2afc04b22875970cddfb8f9d3de6c2a6f4ba411a5
     generated_at: 2026-07-19T10:20:36.685Z
   systematic-debugging:
     source_repository: https://github.com/obra/superpowers.git
@@ -138,10 +138,10 @@ skills:
     source_ref: d884ae04edebef577e82ff7c4e143debd0bbec99
     source_tree_sha256: 9aa96957ab9081d0267b731cad56031b6a501f29c6fa0ea6b669d906619c5e9a
     license: MIT
-    prompt_sha256: bfcf3de140b44b6d93a5319f74276ac228b1ea304bc825e2af5d3bbf2a004e19
+    prompt_sha256: bb9a14f6bc124d974cde05dba3dc95827aee7a138195a1b36ce8bf5f726b22ed
     transformer: cursor-sdk-1.0.23/composer-2.5
     previous_output_sha256: b213f3f63249c924d0729bfb9f5124a59ddcd6d4a973004cd05a07c32d2f52be
-    output_sha256: b213f3f63249c924d0729bfb9f5124a59ddcd6d4a973004cd05a07c32d2f52be
+    output_sha256: 6ecf7287809e2e5fbd925dcc4bd53b16d2668dfb488a90b0243caeddc80a1cf8
     generated_at: 2026-07-19T10:13:01.285Z
   test-driven-development:
     source_repository: https://github.com/obra/superpowers.git
@@ -179,8 +179,8 @@ skills:
     source_ref: d884ae04edebef577e82ff7c4e143debd0bbec99
     source_tree_sha256: 0201bad99c83ba8377b7ede5e81e9f7ee213495d4b842afac0741f31ea1e54cb
     license: MIT
-    prompt_sha256: 3bf032f69075da505f9b925115c29b4f6e9b7ea94c56d9d216a680f3d1f2dae2
+    prompt_sha256: d96a50a241c0eb501bb0b4ea2cced56b1783ccc2677850c2b67b7da9951b1088
     transformer: cursor-sdk-1.0.23/composer-2.5
     previous_output_sha256: fde1a776fa9529c30ddbb6be689ea3ba15f99ea1ec7fee41463d9c4eef2dc032
-    output_sha256: fde1a776fa9529c30ddbb6be689ea3ba15f99ea1ec7fee41463d9c4eef2dc032
+    output_sha256: b8e71b73663d792c878798fdd7da98af469a8cc688cc8bc85f0e998634a5f9a9
     generated_at: 2026-07-19T10:13:43.053Z
