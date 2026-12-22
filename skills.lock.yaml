@@ -146,17 +146,6 @@ skills:
     previous_output_sha256: 630d0cd29cd0e212127e40e4b3064f02fe631efddaa12f060d9d0e541dc9ba22
     output_sha256: 630d0cd29cd0e212127e40e4b3064f02fe631efddaa12f060d9d0e541dc9ba22
     generated_at: 2026-07-19T10:13:13.616Z
-  thermo-nuclear-review:
-    source_repository: https://github.com/cursor/plugins.git
-    source_path: thermos/skills/thermo-nuclear-review
-    source_ref: 3fe2823ce17c1656c222d4b7c59d3f82fbf20143
-    source_tree_sha256: 81ee4d999ff99782296cc5c68e96af424beff52c566e0d9b36fd7af5d5f3d4ea
-    license: MIT
-    prompt_sha256: a576f9a64162b969184d398d71f76d95543a8ea8970f3cbce815fa363b67c433
-    transformer: cursor-sdk-1.0.23/composer-2.5
-    previous_output_sha256: 584bb8b3bf825b698416d9c8088df39457e2c89bc8c76dd98b0e6526fe5b3a8c
-    output_sha256: 584bb8b3bf825b698416d9c8088df39457e2c89bc8c76dd98b0e6526fe5b3a8c
-    generated_at: 2026-07-19T10:13:25.458Z
   writing-plans:
     source_repository: https://github.com/obra/superpowers.git
     source_path: skills/writing-plans
