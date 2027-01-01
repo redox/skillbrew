@@ -5,6 +5,7 @@ state_dir: .skillbrew
 lockfile: skills.lock.yaml
 authored_skills:
   - reduce-complexity
+  - relentless-review
 
 transformer:
   provider: cursor-sdk

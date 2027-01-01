@@ -112,6 +112,14 @@ $reduce-complexity branch against main
 $reduce-complexity pr 123
 ```
 
+[Relentless review](skills/relentless-review/SKILL.md) reviews and simplifies code in logged passes, until a fresh review of the result applies nothing. It keeps behavior as it is and lists the simplifications that would change it, so you can decide.
+
+```text
+$relentless-review codebase
+$relentless-review branch against main
+$relentless-review pr 123
+```
+
 For skills maintained directly in this repository, edit `skills/<name>/SKILL.md` and register the name under `authored_skills` in `skillbrew.config.yaml`. These skills appear in `list` and pass through frontmatter and reference checks. Only imported skills use recipes, lock entries, and upstream updates.
 
 ## Updating imported skills
